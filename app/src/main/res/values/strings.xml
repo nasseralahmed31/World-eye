@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">عين العالم</string>
+    <string name="app_subtitle">نظام الرؤية الحاسوبية والذكاء الاصطناعي</string>
+    <string name="camera_permission_title">تفعيل عدسة عين العالم</string>
+    <string name="camera_permission_desc">يحتاج التطبيق إلى إذن الكاميرا لاكتشاف الأشياء ورسم حدودها الدقيقة لحظياً وتحليلها بالذكاء الاصطناعي.</string>
+    <string name="camera_permission_button">منح إذن الكاميرا</string>
+    <string name="gallery_analyze_cta">أو حلّل صورة من المعرض</string>
+    <string name="ai_deep_scan">تحليل ذكي عميق</string>
+    <string name="freeze_frame">تجميد</string>
+    <string name="resume_frame">استئناف</string>
+    <string name="switch_camera">تبديل الكاميرا</string>
+    <string name="toggle_torch">الفلاش</string>
+    <string name="settings_title">إعدادات الرؤية المتقدمة</string>
+    <string name="history_title">سجل الاكتشافات والتحليلات</string>
+    <string name="ask_ai_hint">اسأل عين العالم عن هذا العنصر...</string>
+</resources>
