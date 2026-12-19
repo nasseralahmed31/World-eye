@@ -14,7 +14,7 @@ class SmartVoiceAnnouncer(context: Context) {
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                val arabicLocale = Locale("ar")
+                val arabicLocale = Locale.forLanguageTag("ar")
                 val res = tts?.setLanguage(arabicLocale)
                 if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
                     tts?.setLanguage(Locale.US)

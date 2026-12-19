@@ -3,6 +3,7 @@ package com.eyeoftheworld.app.ai
 import android.graphics.Bitmap
 import android.util.Log
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
@@ -149,11 +150,21 @@ class GeminiVisionRepository {
         return false
     }
 
+    private fun ensureFirebaseReady() {
+        val app = runCatching { FirebaseApp.getInstance() }.getOrNull()
+        if (app == null) {
+            throw IllegalStateException(
+                "خدمة الذكاء الاصطناعي السحابي غير مفعلة في هذه النسخة لعدم توفر ملف google-services.json."
+            )
+        }
+    }
+
     private suspend fun <T> runWithFallback(
         primary: GenerativeModel,
         fallback: GenerativeModel,
         block: suspend (GenerativeModel) -> T
     ): T {
+        ensureFirebaseReady()
         try {
             return withTimeout(PRIMARY_TIMEOUT_MS) { block(primary) }
         } catch (e: TimeoutCancellationException) {

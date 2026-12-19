@@ -126,6 +126,7 @@ import com.google.mlkit.vision.objects.defaults.ObjectDetectorOptions
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.delay
+import java.util.Locale
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -678,7 +679,7 @@ private fun BottomControlDeck(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "${String.format("%.1f", state.zoomRatio)}x",
+                        text = "${String.format(Locale.US, "%.1f", state.zoomRatio)}x",
                         style = MaterialTheme.typography.labelMedium,
                         color = NeonCyan
                     )
